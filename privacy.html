@@ -53,7 +53,7 @@
 <main id="main" class="doc">
   <div class="wrap">
     <h1>Privacy Policy</h1>
-    <p class="doc__updated">Effective 21 August 2026. Last updated 21 August 2026.</p>
+    <p class="doc__updated">Effective 13 December 2026. Last updated 13 December 2026.</p>
 
     <div class="callout">
       <p>This policy describes what the app actually does, taken from its source code rather than
@@ -100,7 +100,8 @@
       Protection Act (COPPA), the UK Age Appropriate Design Code, and Article 8 of the UK and EU
       GDPR.</p>
     <p><strong>The app asks once how old the player is, and that answer changes what it collects.</strong>
-      We do not store a date of birth — only whether the player told us they are under 13. The
+      The player picks one of four ranges — 8 or younger, 9 to 12, 13 to 17, or 18 or older — and nothing on that screen says what any answer leads to.
+      We do not store a date of birth or the range picked — only whether the player told us they are under 13. The
       answer is kept on the device and is never uploaded.</p>
     <p><strong>Before the question has been answered, the app behaves as though the answer were
       "under 13".</strong> That is deliberate: an unanswered question is not permission, and the
@@ -108,8 +109,8 @@
     <div class="table-wrap">
     <table>
       <tr><th>If the player is…</th><th>What happens</th></tr>
-      <tr><td><strong>Under 13</strong></td><td><strong>The whole game, and no account.</strong> Every level, the shop and all the tutorials, with progress saved on the device itself. No account, no cloud save, no leaderboard and no friends. The product measurement in section 3.5 is switched off, so we hold no record of how that child plays. Crash reports (section 3.4) are still sent, and carry nothing that identifies a player.</td></tr>
-      <tr><td><strong>13 or over</strong></td><td>The same game, and optionally an account: cloud save so progress survives a lost device, and the Social Hub described in section 3.3.</td></tr>
+      <tr><td><strong>Under 13</strong></td><td><strong>The whole game, and no account.</strong> Every level, the shop, all the tutorials and the village (its buildings, characters and everything built), with progress saved on the device itself. No account, no cloud save, no leaderboard and no friends. The product measurement in section 3.5 is switched off, so we hold no record of how that child plays. Crash reports (section 3.4) are still sent, and carry nothing that identifies a player.</td></tr>
+      <tr><td><strong>13 or over</strong></td><td>The same game, and optionally an account: cloud save so progress survives a lost device, and nothing else changes. The Social Hub of earlier versions is not part of version 2.0.0 (section 3.3).</td></tr>
     </table>
     </div>
     <p><strong>Why it works this way.</strong> Asking a player's age is not the same as asking a
@@ -119,7 +120,7 @@
       crash report is the one exception, and section&nbsp;3.4 says what is in one and why it is
       treated differently. If the answer is corrected later to under 13, any account is signed out
       and the published profile removed.</p>
-    <p class="doc__note"><strong>An assumption a reviewer should check.</strong> This design rests on
+    <p><strong>Why no parental consent is asked.</strong> This design rests on
       the position that collecting nothing personal from a self-declared under-13 player requires no
       verifiable parental consent, because there is nothing to consent to. That is the intended
       reading of COPPA's requirements: the Act governs the collection of personal information from
@@ -137,14 +138,16 @@
       player has told us they are 13 or over, the product-measurement events in section 3.5 are
       sent even if they never sign in — recorded, as section 3.5 explains, against the anonymous
       account identifier described immediately below. Under 13, and before the age question is
-      answered, neither the sign-in nor those events happen at all.</p>
-    <p class="doc__note"><strong>An assumption a reviewer should check.</strong> Playing without
+      answered, those events are never sent and no Apple or Google sign-in is offered; the anonymous entry
+      described immediately below is still created when the device is online.</p>
+    <p><strong>The anonymous entry.</strong> Playing without
       signing in still creates an anonymous entry with Firebase Authentication — a random identifier
       with no name, no email address and no contact information of any kind attached to it. Our
       position is that this is support for internal operations rather than personal information
       collected from a child: it is the key the device's own save is tied to, no saved progress is
       ever uploaded behind it, and no published profile is ever created for it. Nothing about the
-      child reaches a server through it.</p>
+      child reaches a server through it, apart from the crash reports and the technical
+      diagnostics of the Firebase software described in section 3.4.</p>
 
     <h3>3.2 If your child signs in (13 and over)</h3>
     <p>Signing in with an Apple or Google account creates an account identifier, and lets progress be
@@ -153,27 +156,40 @@
     <table>
       <tr><th>What</th><th>Why</th></tr>
       <tr><td>An account identifier from Apple or Google</td><td>To recognise the same player across devices</td></tr>
-      <tr><td>Game progress — level reached, in-game Beetles earned and spent, items owned</td><td>So progress is not lost with the device</td></tr>
-      <tr><td>A device installation identifier and revision counters</td><td>To merge saves correctly and detect conflicts between devices</td></tr>
+      <tr><td>The email address Google supplies for a Google account (Sign in with Apple asks Apple for no email address, so none is supplied)</td><td>Held by Firebase Authentication to run the account. The app itself never reads, stores or shows it anywhere (it reads only which provider, Apple or Google, the account uses). It is never shown to other players and never used for advertising or marketing. Kept until the account is deleted (section 9)</td></tr>
+      <tr><td>The display name Google supplies for a Google account (Sign in with Apple asks Apple for no name, so none is supplied)</td><td>Held by Firebase Authentication as part of the account record, as a consequence of how the sign-in works. The app itself never reads, stores or shows it, and it is never used as a name inside the game. Kept until the account is deleted (section 9)</td></tr>
+      <tr><td>Game progress &mdash; level reached, in-game Beetles earned and spent, items owned</td><td>So progress is not lost with the device</td></tr>
+      <tr><td>The village &mdash; which buildings stand and at which level, the builds under way and when they finish, the Beetles waiting in each building's store, how far each game in the village has been played, which characters are owned and which one is worn, which chapter of the village story has been reached, and which introductions and tutorial steps have been seen</td><td>So the village is the same on every device the player signs in on. It contains no text the player has written, and no name</td></tr>
+      <tr><td>A random identifier for this installation of the app (generated on the device, not an advertising identifier, not derived from the device or the account) and revision counters</td><td>To merge saves correctly and detect conflicts between devices. It is sent with a signed-in player's cloud-save and account requests and kept with the account record until the account is deleted (section 9). A player who has not signed in, or is under 13, uploads no save, so it is not sent with one; the only server call such a device makes is a connectivity check that carries the placeholder value &ldquo;unbound&rdquo; instead of it. It is not part of the product-measurement events (section 3.5)</td></tr>
     </table>
     </div>
 
-    <h3>3.3 If your child uses the Social Hub</h3>
-    <p>The Social Hub lets a child appear on a leaderboard and add friends. Using it publishes a small
-      profile that other players can see:</p>
-    <div class="table-wrap">
-    <table>
-      <tr><th>What</th><th>Notes</th></tr>
-      <tr><td>A display name</td><td><strong>Chosen from a fixed list we wrote.</strong> A child cannot type a name, so a name can never contain personal information or anything we have not approved in advance.</td></tr>
-      <tr><td>A friend code</td><td>A randomly generated code used to add a friend. It identifies a player within the game only.</td></tr>
-      <tr><td>The level reached</td><td>What the leaderboard ranks.</td></tr>
-      <tr><td>A chosen picture</td><td>Selected from a fixed set of illustrations in the app. Not a photograph, and not uploaded.</td></tr>
-      <tr><td>Friend requests and friendships</td><td>Which players are connected to which.</td></tr>
-    </table>
-    </div>
+    <p>The village is part of the same saved progress and follows the same rules as the rest of it:
+      a player who has not signed in keeps the village on the device only and nothing of it is
+      sent to us; a player under 13 has no account, so the same is true of them. It is removed with
+      the account (section 9).</p>
+
+    <h3>3.3 Friends and the leaderboard (not in version 2.0.0)</h3>
+    <p>Version 2.0.0 has <strong>no Social Hub: no friends, no leaderboard, and no
+      published profile</strong>. Our server still creates a friend code as part of a signed-in account's record (a random
+      code, kept with the account until it is deleted), but version 2.0.0 never shows it and no player can use it. The app writes nothing to a public profile and has nowhere for a player to
+      look up or be found by another player. An earlier version (1.1.0) had these features, and a signed-in player
+      aged 13 or over may have published a small profile with it &mdash; a display name chosen from a fixed
+      list we wrote, a friend code, the level reached, a picture chosen from a fixed set of illustrations, and
+      friend requests and friendships. Anything published that way stays until the account is deleted
+      (section 9), which removes it. If a later version brings the Social Hub back, this policy will be updated first.</p>
     <p><strong>There is no messaging of any kind in Meerkat Universe.</strong> Children cannot send
       each other text, images, audio or anything else. There is no chat, no comments, no profile text
-      and no free-text field anywhere in the app.</p>
+      and no way to type anything that another player can see. The only text box a player can reach in
+      version 2.0.0 is the parents' sum at the parental gate, a number that is checked on the device and
+      never sent anywhere. (Version 1.1.0 also had a search box under Friends; it is not in 2.0.0.)</p>
+
+    <h3>3.3a The Daily Challenge (not in version 2.0.0)</h3>
+    <p>Version 2.0.0 has no Daily Challenge, and sends no daily result. An earlier version let a signed-in
+      player aged 13 or over play it; results from that version (per day: the account identifier, the
+      date, the best score and timestamps; and an all-time total) are kept for the periods in section 8 and
+      removed with the account (section 9). If the Daily Challenge comes back in a later version, this policy
+      will be updated first.</p>
 
     <h3>3.4 Crash reports</h3>
     <p>When the app crashes, a diagnostic report is sent so the fault can be fixed. It records what
@@ -188,11 +204,22 @@
       only way a fault that only happens on their device ever gets fixed. Firebase Crashlytics
       attaches an identifier for that installation of the app, so one fault reported many times is
       counted once — it is not linked to an account, a name or a friend code, and we never associate
-      it with a player.</p>
+      it with a player. The Firebase software the app is built on (Authentication, Firestore,
+      Installations and Crashlytics) also reports technical diagnostics, such as performance and
+      error figures, to Google on our behalf; this too is sent whatever the age answer was, is not
+      linked to a player, and is used only to keep the app working and to see how the software
+      performs. Crash reports and these diagnostics are kept by Firebase Crashlytics for as long as
+      section 8 states, and are not removed by account deletion because they are not linked to an
+      account. For a player under 13 they are the only things sent, apart from the anonymous entry of
+      section 3.1 and the app's start-up version check (the app's version and the platform, with no identifier).</p>
 
     <h3>3.5 Product measurement</h3>
     <p>The app records a small number of events describing how the game itself is going: a round
-      started, a round finished, an item bought with in-game Beetles. These are sent to our own
+      started, a round finished, an item bought with in-game Beetles, and, since version 2.0.0,
+      what happens in the village: that it was opened, a building was started or finished, a
+      character was bought or chosen, one of the games in the village was played. Each village
+      event is limited to a fixed list of kinds and values written into the app and checked again by
+      our server, and carries no text the player has written. These are sent to our own
       server, not to any third-party analytics service.</p>
     <p><strong>They are only sent by a player who has told us they are 13 or over.</strong> Under 13
       — and before the age question has been answered — the app sends none of them. Events that were
@@ -217,7 +244,7 @@
       <li><strong>No third-party analytics or behavioural profiling.</strong> This is enforced by an automated check that fails the build if such a package is ever added.</li>
       <li><strong>No location data.</strong></li>
       <li><strong>No access to the camera, microphone, photos, contacts or files.</strong> The app requests none of these permissions.</li>
-      <li><strong>No free text.</strong> There is nowhere in the app a child can type something that another person will see.</li>
+      <li><strong>No text another person can see.</strong> There is nowhere in the app a child can type something that another person will see. The only text box a player can reach is the parents' sum at the parental gate (checked on the device, never sent).</li>
       <li><strong>No purchases.</strong> There are no in-app purchases and no payment of any kind. Beetles are earned by playing and have no monetary value.</li>
       <li><strong>No selling or sharing of data.</strong> We do not sell personal information, and we do not share it for advertising.</li>
     </ul>
@@ -227,7 +254,7 @@
     <table>
       <tr><th>Purpose</th><th>Legal basis</th></tr>
       <tr><td>Saving and restoring game progress for a signed-in player</td><td>Performance of a contract — the service the user asked for</td></tr>
-      <tr><td>The Social Hub: leaderboard, friend codes, friends</td><td>Consent, given by the player — who must have declared they are 13 or over to reach the Social Hub at all</td></tr>
+      <tr><td>A profile published under an earlier version (leaderboard, friend codes, friends)</td><td>Consent, given by the player — who had declared they are 13 or over to reach the Social Hub at all. Not collected by version 2.0.0</td></tr>
       <tr><td>Crash diagnostics</td><td>Legitimate interests — keeping the app working and safe for children</td></tr>
       <tr><td>Product measurement (13 and over only)</td><td>Legitimate interests — understanding whether the game works as intended</td></tr>
       <tr><td>Security and abuse prevention</td><td>Legitimate interests</td></tr>
@@ -248,15 +275,15 @@
       <li><strong>Complain</strong> to your local data protection authority. In the UK that is the Information Commissioner's Office; in the EU it is your national supervisory authority.</li>
     </ul>
     <p>To make any of these requests, email <a href="mailto:meerkatuniverse.support@gmail.com">meerkatuniverse.support@gmail.com</a>. We may
-      need to ask a question to confirm the request relates to your child's account — usually the
-      friend code shown in the app is enough. We will respond within one month.</p>
+      need to ask a question to confirm the request relates to your child's account — for a Google account, the
+      email address of the Google account the child signed in with is usually enough; Sign in with Apple gives us no email address, so for an Apple account we will work out with you how to find it. We will respond within one month.</p>
 
     <h2>7. Who processes data for us</h2>
     <p>We use Google's Firebase platform to run the service. Google acts as our processor, handling
       data on our instructions and not for its own purposes:</p>
     <ul>
-      <li><strong>Firebase Authentication</strong> — sign-in with Apple or Google</li>
-      <li><strong>Cloud Firestore</strong> and <strong>Cloud Functions</strong> — saved progress, the Social Hub, product events</li>
+      <li><strong>Firebase Authentication</strong> — sign-in with Apple or Google (holds the account identifier and, for a Google account, the email address Google supplied)</li>
+      <li><strong>Cloud Firestore</strong> and <strong>Cloud Functions</strong> — saved progress including the village, product events, and anything published under an earlier version</li>
       <li><strong>Firebase Crashlytics</strong> — crash diagnostics</li>
       <li><strong>Firebase App Check</strong> — confirming requests come from a genuine copy of the app</li>
     </ul>
@@ -273,20 +300,23 @@
     <table>
       <tr><th>What</th><th>Kept for</th></tr>
       <tr><td>The account itself — the Apple or Google sign-in held by Firebase Authentication</td><td>Until the account is deleted</td></tr>
-      <tr><td>Saved progress and the published profile</td><td>Until the account is deleted</td></tr>
-      <tr><td>Friend requests and friendships</td><td>Until the account is deleted, or the friend is removed</td></tr>
+      <tr><td>Saved progress (including the village) and the published profile</td><td>Until the account is deleted</td></tr>
+      <tr><td>Friend requests and friendships (from earlier versions)</td><td>Until the account is deleted, or the friend is removed</td></tr>
+      <tr><td>The anonymous entry of a player who has not signed in (section 3.1)</td><td>For as long as the app on that device uses it: it is not deleted for age alone, because the game on the device is tied to it. It is deleted about 30 days after the device signs in to a different account, and at any time on a parent's request (section 6)</td></tr>
       <tr><td>Product events</td><td>400 days, then deleted automatically</td></tr>
+      <tr><td>Daily Challenge results, per day (from earlier versions)</td><td>35 days, then deleted automatically, or when the account is deleted if sooner</td></tr>
+      <tr><td>Daily Challenge all-time total (from earlier versions; a running sum and the best day, no name)</td><td>Until the account is deleted</td></tr>
       <tr><td>Crash reports</td><td>As long as Firebase Crashlytics retains them (currently 90 days)</td></tr>
       <tr><td>Data on the device</td><td>Until the app is deleted or the player signs out</td></tr>
     </table>
     </div>
 
     <h2>9. Deleting an account</h2>
-    <p>Account deletion is available in the app itself: <strong>Settings → Account → Delete
+    <p>Account deletion is available in the app itself: <strong>the gear button at the top right of the village → Settings → Account → Delete
       Account</strong>. It removes the saved progress and its history, the published profile, the
-      friend code, the friendships, the product-measurement records held for the account, and
+      friend code, the friendships, the Daily Challenge results and total, the product-measurement records held for the account, and
       <strong>the account record itself</strong> — the sign-in held by Firebase Authentication,
-      including the email address Apple or Google supplied. Nothing is kept in order to recognise
+      including any email address the sign-in provider supplied. Nothing is kept in order to recognise
       the player later. It cannot be undone.</p>
     <p>You can also ask us to delete an account by email, at
       <a href="mailto:meerkatuniverse.support@gmail.com">meerkatuniverse.support@gmail.com</a>. See
@@ -305,6 +335,17 @@
       Where a change materially affects children's data, we will seek fresh parental consent rather
       than rely on this page having changed.</p>
 
+    <h2>11a. Information for the app stores</h2>
+    <p>For the Apple App Privacy label and the Google Play Data safety form, the data above is
+      declared as: email address and name (signed-in 13+ players only, held by Firebase
+      Authentication, section 3.2), user identifiers (every player, including the anonymous one in
+      section 3.1), device identifier (the per-install identifier of section 3.2, signed-in 13+
+      players), gameplay content (the cloud save, village and Daily Challenge included), other user
+      content (the chosen display name and picture), product interaction (section 3.5) &mdash; all
+      linked to the account, used for app functionality or analytics, never for tracking or
+      advertising &mdash; and crash data and other diagnostic data (section 3.4), every player, not
+      linked. Nothing is sold or shared.</p>
+
     <h2 id="assumptions">What this policy assumed, and what has since shipped</h2>
     <p>This section is kept rather than deleted, so the record of what the policy once promised in
       advance survives alongside what is now true.</p>
@@ -317,8 +358,8 @@
       in front of account creation. That was an Apple Kids Category requirement rather than a COPPA
       one, and the app no longer lists in that category. The age branch replaces it: a child cannot
       reach account creation at all, so there is nothing for a gate to stand in front of. The gate
-      remains in front of the three things that still leave the app — Help &amp; Legal, the app
-      store link, and signing out — because handing a child to a browser unchallenged is a bad idea
+      remains in front of the things that still leave the app or change the account — Help &amp; Legal, the app
+      store link, the Privacy Policy link on the first screen, signing out, and raising a declared under-13 age — because handing a child to a browser unchallenged is a bad idea
       whatever category an app lists in.</p>
     <p><strong>Also shipped — the product-measurement age gate.</strong> An earlier version of
       this page said a player under 13 "sends us nothing at all", while the app's own section 3.1
@@ -332,10 +373,18 @@
     <p><strong>Also shipped — deletion of the account record.</strong> Deleting an account used to
       leave the sign-in itself with Firebase Authentication, and with it the email address the
       provider supplied. It no longer does; section 9 describes what deletion now removes.</p>
+    <p><strong>Version 2.0.0 &mdash; the village.</strong> The village is saved with the rest of a
+      signed-in player's progress (section 3.2) and its events (named after the village, its buildings and its characters) join the product measurement
+      (section 3.5), under the same age rule: nothing of either leaves the device of a player who is
+      under 13 or has not answered the age question.</p>
+    <p><strong>Version 2.0.0 &mdash; what is switched off.</strong> The Social Hub (friends, leaderboard, published profile) and
+      the Daily Challenge are not in this version (sections 3.3 and 3.3a). The village now opens with a short story
+      and builds in chapters; none of that adds anything collected beyond the village save and village events
+      already described.</p>
     <p><strong>Also shipped — display names.</strong> Names are chosen from a fixed list written in
-      advance; a child cannot type one, and there is no free-text field anywhere in the app. That is
-      what makes section 3.3's claim true, and it is structural rather than a promise to
-      moderate.</p>
+      advance; a child cannot type one, and there is no way to type text that another player can see.
+      In version 2.0.0 the only text box is the parents' sum. That is what
+      makes section 3.3's claim true, and it is structural rather than a promise to moderate.</p>
 
     <h2>12. Contact</h2>
     <p>Questions about this policy, or about your child's data:
