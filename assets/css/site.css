@@ -572,3 +572,29 @@ span.store-btn .store-btn__glyph { opacity: .7; }
    asked for was never applied and the browser logged a violation on every
    load. A class is what a CSP-clean site has instead. */
 .section__lead--spaced { margin-bottom: 1.6rem; }
+
+/* --- 2.0.0 home: village feature, game rows, maker line ------------------- */
+
+.feature { display: grid; gap: 28px; align-items: center; }
+.feature__img, .feature__pair img, .game__img {
+  width: 100%; height: auto;
+  border-radius: var(--radius);
+  border: 1px solid var(--tan-soft);
+  box-shadow: var(--shadow-soft);
+  background: var(--cream-deep);
+}
+.feature__img { max-width: 300px; margin-inline: auto; }
+.feature__pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 1.4rem; max-width: 420px; }
+
+.games { display: grid; gap: 28px; margin-top: 32px; }
+.game { display: grid; grid-template-columns: minmax(0, 150px) minmax(0, 1fr); gap: 18px; align-items: center; }
+.game h3 { margin-bottom: .3em; }
+.game p { margin: 0; color: var(--ink-soft); }
+.maker { margin-top: 28px; color: var(--ink-soft); font-weight: 600; }
+
+@media (min-width: 760px) {
+  .feature { grid-template-columns: 300px minmax(0, 1fr); gap: 56px; }
+  .feature__img { margin: 0; }
+  .games { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 18px; }
+  .game { grid-template-columns: 1fr; gap: 12px; align-items: start; }
+}

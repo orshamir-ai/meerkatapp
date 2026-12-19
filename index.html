@@ -31,38 +31,31 @@
                    upgrade-insecure-requests">
     <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Meerkat Universe — Guard the treehouse</title>
-<meta name="description" content="A warm, gentle reflex game for young players. Guard your treehouse fruit from climbing intruders. Free on the App Store and Google Play.">
+<title>Meerkat Universe — Build a meerkat village</title>
+<meta name="description" content="A cozy village builder with five mini-games. Build a meerkat village and play the games that make it grow. Free on iPhone and Android, no ads, no purchases.">
 <meta name="theme-color" content="#FFF3DC">
 
 <link rel="icon" href="favicon.png" sizes="any">
 <link rel="apple-touch-icon" href="assets/img/icon-180.png">
 
 <meta property="og:type" content="website">
-<meta property="og:title" content="Meerkat Universe — Guard the treehouse">
-<meta property="og:description" content="A warm, gentle reflex game for young players. Free on the App Store and Google Play.">
-<meta property="og:image" content="assets/img/hero.jpg">
+<meta property="og:title" content="Meerkat Universe — Build a meerkat village">
+<meta property="og:description" content="Build a meerkat village. Play the games that make it grow. Free on iPhone and Android.">
+<meta property="og:image" content="assets/img/shots/village.jpg">
 <meta name="twitter:card" content="summary_large_image">
 
-<!-- The hero art is the first thing a visitor sees; everything else can wait.
-     imagesrcset/imagesizes mirror the <img> below exactly, so the preload and the
-     element resolve to the SAME file — a mismatch downloads both. -->
-<link rel="preload" as="image" href="assets/img/hero.jpg"
-      imagesrcset="assets/img/hero-sm.jpg 620w, assets/img/hero.jpg 948w"
-      imagesizes="100vw" fetchpriority="high">
 <link rel="stylesheet" href="assets/css/site.css">
 </head>
 
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 
-<!-- Desktop only. No hamburger on mobile: the landing page has one job, and the
-     legal links live in the footer where people look for them. -->
 <nav class="topnav" aria-label="Site">
   <div class="wrap">
     <ul>
-      <li><a href="#screenshots">Screenshots</a></li>
-      <li><a href="#about">About</a></li>
+      <li><a href="#village">Your village</a></li>
+      <li><a href="#games">Five games</a></li>
+      <li><a href="#everyone">For everyone</a></li>
       <li><a href="support.html">Support</a></li>
     </ul>
   </div>
@@ -70,10 +63,7 @@
 
 <main id="main">
 
-  <!-- ===================================================================
-       HERO
-       =================================================================== -->
-  <section class="hero">
+  <section class="hero hero--village">
     <img class="hero__art" src="assets/img/hero.jpg"
          srcset="assets/img/hero-sm.jpg 620w, assets/img/hero.jpg 948w"
          sizes="100vw" width="948" height="1660"
@@ -85,203 +75,116 @@
     <img class="leaf leaf--3" src="assets/img/leaf-14.png" width="110" height="110" alt="" aria-hidden="true">
 
     <div class="hero__inner">
-      <img class="hero__logo" src="assets/img/logo.png" width="380" height="312"
-           alt="Meerkat Universe" fetchpriority="high">
-
-      <h1 class="hero__tagline">Guard the treehouse.</h1>
-      <p class="hero__sub">A warm, gentle reflex game for young players.</p>
-
+      <img class="hero__logo" src="assets/img/logo.png" width="380" height="312" alt="Meerkat Universe" fetchpriority="high">
+      <h1 class="hero__tagline">Build a meerkat village. Play the games that make it grow.</h1>
+      <p class="hero__sub">A cozy village builder with five mini-games. Free on iPhone and Android.</p>
       <div class="store-row">
-        <!-- Ships as a span: not a link, not focusable, cannot navigate or
-             reload. `assets/js/config.js` turns it into a real anchor the
-             moment a URL exists. -->
-        <span class="store-btn" data-store="appStore"
-              aria-label="Download on the App Store — coming soon"
-              data-label="Download on the App Store">
+        <span class="store-btn" data-store="appStore" aria-label="Download on the App Store" data-label="Download on the App Store">
           <svg class="store-btn__glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.7c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9s-1.8-.9-3-.8c-1.5 0-2.9.9-3.7 2.2-1.6 2.8-.4 6.8 1.1 9 .8 1.1 1.7 2.3 2.9 2.2 1.2 0 1.6-.7 3-.7s1.8.7 3 .7 2-1.1 2.8-2.2c.9-1.2 1.2-2.4 1.3-2.5 0 0-2.5-1-2.5-3.5zM14.2 5.9c.6-.8 1-1.9.9-3-.9 0-2 .6-2.7 1.4-.6.7-1.1 1.8-.9 2.9 1 .1 2-.5 2.7-1.3z"/></svg>
-          <span class="store-btn__lines">
-            <span class="store-btn__small">Download on the</span>
-            <span class="store-btn__big">App Store</span>
-          </span>
+          <span class="store-btn__lines"><span class="store-btn__small">Download on the</span><span class="store-btn__big">App Store</span></span>
         </span>
-
-        <span class="store-btn" data-store="googlePlay"
-              aria-label="Get it on Google Play — coming soon"
-              data-label="Get it on Google Play">
+        <span class="store-btn" data-store="googlePlay" aria-label="Get it on Google Play" data-label="Get it on Google Play">
           <svg class="store-btn__glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 2.3c-.3.3-.5.8-.5 1.4v16.6c0 .6.2 1.1.5 1.4l.1.1 9.3-9.3v-.2L3.6 2.3zM16.1 15.3l-3.1-3.1v-.2l3.1-3.1.1.1 3.7 2.1c1 .6 1 1.6 0 2.2l-3.7 2.1-.1-.1zM15.9 15.5L12.9 12.4 3.6 21.7c.3.4.9.4 1.5.1l10.8-6.3zM15.9 8.5L5.1 2.2c-.6-.3-1.2-.3-1.5.1l9.3 9.3 3-3.1z"/></svg>
-          <span class="store-btn__lines">
-            <span class="store-btn__small">Get it on</span>
-            <span class="store-btn__big">Google Play</span>
-          </span>
+          <span class="store-btn__lines"><span class="store-btn__small">Get it on</span><span class="store-btn__big">Google Play</span></span>
         </span>
       </div>
-
-      <p class="store-note">Coming soon</p>
     </div>
   </section>
 
-  <!-- ===================================================================
-       SCREENSHOTS — real captures from the game, shown before any prose.
-       =================================================================== -->
-  <section class="section" id="screenshots">
-    <div class="wrap">
-      <p class="eyebrow reveal">From the game</p>
-      <h2 class="reveal">Climbing intruders. One guardian.</h2>
-      <p class="section__lead measure reveal">Swipe to move between the three branches and knock
-        intruders back before they reach the fruit.</p>
-    </div>
-
-    <div class="wrap">
-      <div class="shots" data-carousel tabindex="0" role="group"
-           aria-label="Game screenshots — scroll sideways to browse">
-
-        <figure class="shot">
-          <img src="assets/img/shots/gameplay_lastfruit.jpg" width="560" height="1217" loading="lazy" decoding="async"
-               alt="Gameplay: one fruit left in the basket as a raccoon, a monkey and a squirrel reach it together, with a fox climbing close behind and a pinecone already in the air.">
-          <figcaption>One fruit left. Three of them at the basket.</figcaption>
-        </figure>
-
-        <figure class="shot">
-          <img src="assets/img/shots/gameplay_hit.jpg" width="560" height="1217" loading="lazy" decoding="async"
-               alt="Gameplay: a pinecone connects and a raccoon is knocked off the branch in a burst of dust, leaving a beetle reward behind, while a fox, a squirrel and a monkey keep climbing.">
-          <figcaption>Raccoons are tough. They take two hits.</figcaption>
-        </figure>
-
-        <figure class="shot">
-          <img src="assets/img/shots/gameplay_buff.jpg" width="560" height="1217" loading="lazy" decoding="async"
-               alt="Gameplay: a Swift Paws buff card reading Movement Speed plus ten percent appears above the fruit basket, with three beetles awarded and the guardian meerkat glowing.">
-          <figcaption>Golden intruders drop buffs that last all game.</figcaption>
-        </figure>
-
-        <figure class="shot">
-          <img src="assets/img/shots/home.jpg" width="560" height="1217" loading="lazy" decoding="async"
-               alt="Home screen: the guardian meerkat in a green cape stands on the savanna beneath the treehouse, above a large PLAY button.">
-          <figcaption>Your guardian, between rounds.</figcaption>
-        </figure>
-
-        <figure class="shot">
-          <img src="assets/img/shots/victory.jpg" width="560" height="1217" loading="lazy" decoding="async"
-               alt="Victory screen reading Perfect, showing intruders stopped, beetles earned and a bonus for fruit saved.">
-          <figcaption>Save every fruit for a bigger reward.</figcaption>
-        </figure>
-
-        <figure class="shot">
-          <img src="assets/img/shots/shop_specials.jpg" width="560" height="1217" loading="lazy" decoding="async"
-               alt="Shop screen listing special attacks — Pinecone Barrage, Basket Shield, Freeze Intruders, Guardian Frenzy and Panic — each with a price in beetles.">
-          <figcaption>Spend beetles on special attacks.</figcaption>
-        </figure>
-
-        <figure class="shot">
-          <img src="assets/img/shots/social_leaderboard.jpg" width="560" height="1217" loading="lazy" decoding="async"
-               alt="Leaderboard screen with a podium of the top three players and a ranked list below.">
-          <figcaption>See how friends are getting on.</figcaption>
-        </figure>
-      </div>
-
-      <div class="dots" data-dots aria-hidden="false"></div>
-    </div>
-  </section>
-
-  <!-- ===================================================================
-       WHAT IT IS — deliberately short. The pictures do the work.
-       =================================================================== -->
-  <section class="section section--tint" id="about">
-    <div class="wrap">
-      <div class="measure reveal">
-        <p class="eyebrow">About</p>
-        <h2>A small game about protecting something.</h2>
-        <p>Meerkat Universe is a mobile game for young players. You are the guardian of a treehouse,
-          and hungry visitors keep climbing up for your fruit.</p>
-        <p>One swipe moves you between branches. That is the whole control — easy to learn at five,
-          and steadily harder to keep up with as the levels go on.</p>
+  <section class="section" id="village">
+    <div class="wrap feature">
+      <img class="feature__img" src="assets/img/shots/village.jpg" width="560" height="1217" loading="lazy" decoding="async"
+           alt="The village: a treehouse in a big tree above red-roofed homes, a market and a pond, with meerkats walking the paths.">
+      <div class="feature__text measure reveal">
+        <p class="eyebrow">Your village</p>
+        <h2>Build it one beetle at a time.</h2>
+        <p>Build homes and workshops, meet the meerkats who move in, and watch them go about their day. Beetles, earned by playing, pay for everything.</p>
+        <p>Choose who you will be, then pick a different meerkat from the wardrobe whenever you like.</p>
+        <div class="feature__pair">
+          <img src="assets/img/shots/picker.jpg" width="560" height="1217" loading="lazy" decoding="async"
+               alt="A meerkat named Sandy stands on the savanna at dawn under the words Who will you be, with arrows to choose another meerkat.">
+          <img src="assets/img/shots/wardrobe.jpg" width="560" height="1217" loading="lazy" decoding="async"
+               alt="The wardrobe in the player's house: the farmer meerkat in a straw hat, with a Wear button and a row of other meerkats to choose from.">
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- ===================================================================
-       FEATURES — four, all describing things the game actually does.
-       =================================================================== -->
-  <section class="section">
+  <section class="section section--tint" id="games">
     <div class="wrap">
-      <p class="eyebrow reveal">What is in it</p>
-      <h2 class="reveal">Simple to pick up. Plenty to master.</h2>
+      <p class="eyebrow reveal">Five games</p>
+      <h2 class="reveal">Every landmark is a game.</h2>
+      <p class="section__lead measure reveal">Repair a landmark in the village and it opens a short game. Play on and the landmark grows.</p>
+      <div class="games">
+      <article class="game reveal">
+        <img class="game__img" src="assets/img/shots/game_treehouse.jpg" width="560" height="1216" loading="lazy" decoding="async" alt="Treehouse Guard gameplay: a guardian meerkat on a tree branch with intruders climbing toward the fruit basket.">
+        <div class="game__text">
+          <h3>Treehouse Guard</h3>
+          <p>Swipe between three lanes and stop the monkeys, squirrels, raccoons and foxes climbing for your fruit.</p>
+        </div>
+      </article>
+      <article class="game reveal">
+        <img class="game__img" src="assets/img/shots/game_canyon.jpg" width="560" height="1216" loading="lazy" decoding="async" alt="Canyon Watch gameplay: aiming a pinecone throw at fruit thieves crossing a canyon.">
+        <div class="game__text">
+          <h3>Canyon Watch</h3>
+          <p>Drag back, aim and throw your pinecone before the fruit thieves get away.</p>
+        </div>
+      </article>
+      <article class="game reveal">
+        <img class="game__img" src="assets/img/shots/game_dig.jpg" width="560" height="1216" loading="lazy" decoding="async" alt="Dig Deep gameplay: a meerkat digging down through layers of soil and rock.">
+        <div class="game__text">
+          <h3>Dig Deep</h3>
+          <p>Dig down through soil, clay and rock to the pups&rsquo; den, with the cave-in rumbling right behind you.</p>
+        </div>
+      </article>
+      <article class="game reveal">
+        <img class="game__img" src="assets/img/shots/game_tower.jpg" width="560" height="1216" loading="lazy" decoding="async" alt="Tower Builders gameplay: a block swinging above a tall stacked tower.">
+        <div class="game__text">
+          <h3>Tower Builders</h3>
+          <p>Drop each block onto the swinging tower, stack it high and watch out for the wind.</p>
+        </div>
+      </article>
+      <article class="game reveal">
+        <img class="game__img" src="assets/img/shots/game_beetle.jpg" width="560" height="1216" loading="lazy" decoding="async" alt="Beetle Express gameplay: a meerkat riding a beetle with a load of packages across the savanna.">
+        <div class="game__text">
+          <h3>Beetle Express</h3>
+          <p>Ride your beetle across the savanna, jump the gaps and keep the thieves off your packages.</p>
+        </div>
+      </article>
+      </div>
+    </div>
+  </section>
 
+  <section class="section" id="everyone">
+    <div class="wrap">
+      <p class="eyebrow reveal">Made for everyone</p>
+      <h2 class="reveal">Gentle, and safe for all ages.</h2>
       <div class="cards">
-        <article class="card reveal">
-          <div class="card__icon" aria-hidden="true">
-            <!-- A left-right swipe, not three stacked lines: three horizontal
-                 rules on a website read as a hamburger MENU, which is the one
-                 thing this icon must not look like. -->
-            <svg viewBox="0 0 24 24"><path d="M4 12h16M8 8l-4 4 4 4M16 8l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </div>
-          <h3>Three branches</h3>
-          <p>Swipe to move the guardian between lanes. Pinecones fly on their own — your job is
-            being in the right place.</p>
-        </article>
-
-        <article class="card reveal">
-          <div class="card__icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="M12 3l2.4 5.5 6 .5-4.5 4 1.4 5.9L12 15.8 6.7 18.9l1.4-5.9-4.5-4 6-.5z" stroke-linejoin="round"/></svg>
-          </div>
-          <h3>Four kinds of visitor</h3>
-          <p>Monkeys, quick squirrels, tough raccoons — and a fox you will not see coming until it
-            breaks cover.</p>
-        </article>
-
-        <article class="card reveal">
-          <div class="card__icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="M13 2L5 14h6l-1 8 8-12h-6z" stroke-linejoin="round"/></svg>
-          </div>
-          <h3>Special attacks</h3>
-          <p>Earn beetles, then spend them on a Freeze, a Shield or a Barrage for the rounds that
-            get away from you.</p>
-        </article>
-
-        <article class="card reveal">
-          <div class="card__icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="M16 19a4 4 0 00-8 0M12 11a3 3 0 100-6 3 3 0 000 6M20 19a4 4 0 00-3-3.9M18 10.9a3 3 0 000-5.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </div>
-          <h3>Friends and scores</h3>
-          <p>Add a friend with a code and see how far along everyone is on the leaderboard.</p>
-        </article>
+        <article class="card reveal"><h3>No ads</h3><p>Nothing interrupts the play.</p></article>
+        <article class="card reveal"><h3>No purchases</h3><p>Beetles are earned only by playing, never bought.</p></article>
+        <article class="card reveal"><h3>No chat</h3><p>Players never talk to strangers.</p></article>
+        <article class="card reveal"><h3>No account needed</h3><p>Play the whole game without signing in.</p></article>
       </div>
+      <p class="maker measure reveal">Meerkat Universe is built by one developer in their spare time.</p>
     </div>
   </section>
 
-  <!-- ===================================================================
-       FINAL CTA
-       =================================================================== -->
   <section class="final">
     <div class="wrap">
       <img class="final__guardian" src="assets/img/guardian.png" width="196" height="260" loading="lazy"
            alt="The guardian meerkat cheering with one arm raised, holding a pinecone.">
-      <h2 class="reveal">Ready when it is.</h2>
-      <p class="section__lead section__lead--spaced reveal">Meerkat Universe is on its way to
-        the App Store and Google Play.</p>
-
+      <h2 class="reveal">Come and build your village.</h2>
+      <p class="section__lead section__lead--spaced reveal">Free on the App Store and Google Play.</p>
       <div class="store-row">
-        <span class="store-btn" data-store="appStore"
-              aria-label="Download on the App Store — coming soon"
-              data-label="Download on the App Store">
+        <span class="store-btn" data-store="appStore" aria-label="Download on the App Store" data-label="Download on the App Store">
           <svg class="store-btn__glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.7c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9s-1.8-.9-3-.8c-1.5 0-2.9.9-3.7 2.2-1.6 2.8-.4 6.8 1.1 9 .8 1.1 1.7 2.3 2.9 2.2 1.2 0 1.6-.7 3-.7s1.8.7 3 .7 2-1.1 2.8-2.2c.9-1.2 1.2-2.4 1.3-2.5 0 0-2.5-1-2.5-3.5zM14.2 5.9c.6-.8 1-1.9.9-3-.9 0-2 .6-2.7 1.4-.6.7-1.1 1.8-.9 2.9 1 .1 2-.5 2.7-1.3z"/></svg>
-          <span class="store-btn__lines">
-            <span class="store-btn__small">Download on the</span>
-            <span class="store-btn__big">App Store</span>
-          </span>
+          <span class="store-btn__lines"><span class="store-btn__small">Download on the</span><span class="store-btn__big">App Store</span></span>
         </span>
-
-        <span class="store-btn" data-store="googlePlay"
-              aria-label="Get it on Google Play — coming soon"
-              data-label="Get it on Google Play">
+        <span class="store-btn" data-store="googlePlay" aria-label="Get it on Google Play" data-label="Get it on Google Play">
           <svg class="store-btn__glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 2.3c-.3.3-.5.8-.5 1.4v16.6c0 .6.2 1.1.5 1.4l.1.1 9.3-9.3v-.2L3.6 2.3zM16.1 15.3l-3.1-3.1v-.2l3.1-3.1.1.1 3.7 2.1c1 .6 1 1.6 0 2.2l-3.7 2.1-.1-.1zM15.9 15.5L12.9 12.4 3.6 21.7c.3.4.9.4 1.5.1l10.8-6.3zM15.9 8.5L5.1 2.2c-.6-.3-1.2-.3-1.5.1l9.3 9.3 3-3.1z"/></svg>
-          <span class="store-btn__lines">
-            <span class="store-btn__small">Get it on</span>
-            <span class="store-btn__big">Google Play</span>
-          </span>
+          <span class="store-btn__lines"><span class="store-btn__small">Get it on</span><span class="store-btn__big">Google Play</span></span>
         </span>
       </div>
-
-      <p class="store-note">Coming soon</p>
     </div>
   </section>
 
